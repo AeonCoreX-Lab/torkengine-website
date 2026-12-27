@@ -22,7 +22,7 @@ import { base, repo, stats, features, limits } from '../data/site';
       <a class="btn ghost" href={`${base}/#features`}>Explore features</a>
       <a class="btn ghost" href={repo}>View on GitHub</a>
     </div>
-    <p class="hero-note">MIT licensed · Pre-release 0.1.0-dev · 60 FPS GPU phone test on Redmi 15C · Linux, Windows, macOS arm64, Android &amp; official Android editor builds in CI · Tork Store &amp; TorkForge in the ecosystem</p>
+    <p class="hero-note">MIT licensed · Pre-release 0.1.0-dev · 60 FPS GPU phone test on Redmi 15C · Linux, Windows, macOS arm64, Android &amp; official Android editor builds in CI with the Tork theme default · post-quantum hybrid opt-in · Tork Store (sparse index) &amp; TorkForge in the ecosystem</p>
   </section>
 
   <div class="stats">
@@ -66,7 +66,12 @@ import { base, repo, stats, features, limits } from '../data/site';
     <h2>Tools where you already work</h2>
     <p class="lede">
       The Tork editor plugin adds a module panel, ECS inspector, PCG graph and sequencer docks to
-      the familiar editor layout, with TorkEngine branding throughout — on desktop and in the official Android editor app (arm64 + x86_64, branded icon and splash).
+      the familiar editor layout — the layout stays Godot’s, professional and familiar, so Godot
+      plugins keep working. The <strong>Tork theme</strong> (dark navy surface, orange accent) is
+      the editor’s default colour preset on desktop and in the official Android editor app
+      (arm64 + x86_64, branded icon and splash), and the plugin is embedded in the editor
+      binary: opening a project installs and enables the docks automatically, once, with no
+      manual addon copy.
     </p>
     <Gallery client:visible />
   </section>
@@ -143,9 +148,11 @@ import { base, repo, stats, features, limits } from '../data/site';
         <p>
           A decentralised plugin/asset store with <strong>no store server</strong>: one TOML entry
           per package in a public index, publish by pull request with automated validation and
-          maintainer manual approval, mandatory Ed25519 signatures and verified publisher
-          identity, and Orama search. The editor browses it next to the Godot Asset Library, and
-          anyone can host a mirror.
+          maintainer manual approval, mandatory Ed25519 signatures with an additive post-quantum
+          ML-DSA-65 hybrid leg, verified publisher identity, and Orama search. A crates.io-style
+          <strong>sparse index</strong> lets the editor fetch one package’s metadata in a single
+          small request instead of the whole registry. The editor browses it next to the Godot
+          Asset Library, and anyone can host a mirror.
         </p>
         <p><a class="btn ghost" href="https://aeoncorex-lab.github.io/tork-store/">Browse the store</a></p>
       </article>
