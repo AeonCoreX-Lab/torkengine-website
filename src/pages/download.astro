@@ -25,6 +25,7 @@ cd TorkEngine
 scripts/fetch-upstream.sh   # pinned Godot 4.8 source
 scripts/apply-patches.sh    # patches + branding overlay
 scripts/build-linux.sh      # editor build (build-macos.sh / build-windows.sh on those platforms)
+scripts/build-android-editor.sh  # official Android editor APK (arm64 + x86_64)
 scripts/smoke-headless.sh   # headless smoke test
 scripts/build-ecs.sh        # Rust ECS GDExtension</code></pre>
       </article>
@@ -34,7 +35,7 @@ scripts/build-ecs.sh        # Rust ECS GDExtension</code></pre>
           GitHub Actions builds the branded Linux, Windows x86_64 and macOS arm64 (Apple Silicon)
           editors with export templates, runs the module test suite, and exports
           Linux, Windows, macOS and Android (arm64) artifacts — including playable-slice and GPU
-          phone-test APKs playtested on a real Android phone (60 FPS on a Redmi 15C in the
+          phone-test APKs and the official branded Android editor APK, playtested on a real Android phone (60 FPS on a Redmi 15C in the
           mobile and balanced tiers, Mobile renderer).
         </p>
         <p>
