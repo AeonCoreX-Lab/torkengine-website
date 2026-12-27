@@ -164,7 +164,7 @@ code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
   }
   .site-nav nav.open { display: flex; }
   .site-nav nav a { padding: 0.7rem 0.4rem; justify-content: flex-start; }
-  .nav-cta { justify-content: center; text-align: center; margin-top: 0.5rem; }
+  .site-nav nav a.nav-cta { justify-content: center; text-align: center; margin-top: 0.5rem; }
   pre { padding: 1rem; font-size: 0.8rem; border-radius: 12px; }
   pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
   .stats { grid-template-columns: repeat(2, 1fr); }
