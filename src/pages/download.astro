@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import { repo } from '../data/site';
+---
+
+<Base
+  title="Download & build — TorkEngine"
+  description="Get TorkEngine 0.1.0-dev: build the editor from source, use CI artifacts, and export games to Linux, Windows and Android."
+>
+  <section class="section">
+    <p class="eyebrow">Download</p>
+    <h2>Get TorkEngine <span style="color:var(--orange)">0.1.0-dev</span></h2>
+    <p class="lede">
+      TorkEngine is pre-release: there is no stable binary release yet. The supported path today is
+      building from source; CI artifacts are available for evaluation. Version numbers and release
+      timing are announced through the repository changelog.
+    </p>
+
+    <div class="tier-grid">
+      <article class="tier-card">
+        <h3>Build from source (recommended)</h3>
+        <p>Prerequisites: Git, Python 3, SCons, a C/C++ toolchain with Godot’s platform libraries, and a Rust toolchain.</p>
+        <pre><code>git clone {repo}.git
+cd TorkEngine
+scripts/fetch-upstream.sh   # pinned Godot 4.8 source
+scripts/apply-patches.sh    # patches + branding overlay
+scripts/build-linux.sh      # editor build
+scripts/smoke-headless.sh   # headless smoke test
+scripts/build-ecs.sh        # Rust ECS GDExtension</code></pre>
+      </article>
+      <article class="tier-card">
+        <h3>CI artifacts</h3>
+        <p>
+          GitHub Actions builds the branded Linux editor, runs the module test suite, and exports
+          Linux, Windows and Android (arm64) artifacts — including a playable-slice APK that has
+          been installed and playtested on a real Android phone.
+        </p>
+        <p>
+          <a class="btn primary" href={`${repo}/actions`}>Browse CI runs &amp; artifacts</a>
+        </p>
+        <p>
+          Note: CI Android builds use a debug keystore. A real release needs your own keystore
+          configured in editor settings.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <p class="eyebrow">Export</p>
+    <h2>Ship to Linux, Windows and Android</h2>
+    <p class="lede">
+      Native first; web is for light demos only. The export script fetches the official Godot 4.8
+      templates once, imports the project, and runs the release export. Exports include only the
+      modules your game enables.
+    </p>
+    <pre><code>scripts/build-ecs.sh
+scripts/install-ecs.sh examples/smoke
+scripts/export.sh Linux          # or "Windows Desktop" / Android</code></pre>
+    <p class="lede" style="margin-top:1.6rem">
+      Details, requirements and platform notes live in
+      <a href={`${repo}/blob/main/docs/export.md`}>docs/export.md</a>. Editor guidance: roughly
+      8 GB RAM and a Vulkan-capable GPU; games scale down to low-end phones through the built-in
+      scalability tiers.
+    </p>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">Scripting</p>
+    <h2>Pick your language</h2>
+    <div class="tier-grid">
+      <article class="tier-card">
+        <h3>daslang + GDScript</h3>
+        <p>
+          daslang is enabled by default for performance-critical gameplay, with GDScript alongside
+          for fast iteration. Neither replaces the other.
+        </p>
+      </article>
+      <article class="tier-card">
+        <h3>C#, Quirrel, Lua &amp; mods</h3>
+        <p>
+          C# is available through the .NET build. Quirrel and sandboxed Lua are optional hosts you
+          enable per game, and a deterministic bytecode VM powers safe, permissioned game mods.
+        </p>
+      </article>
+    </div>
+  </section>
+</Base>
