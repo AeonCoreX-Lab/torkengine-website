@@ -14,14 +14,24 @@ export default function Gallery() {
   return (
     <div className="gallery">
       <figure>
-        <img src={`${base}/images/${shot.file}`} alt={`TorkEngine editor — ${shot.title}`} loading="lazy" />
+        {shots.map((s, i) => (
+          <img
+            key={s.file}
+            src={`${base}/images/${s.file}`}
+            alt={i === active ? `TorkEngine editor — ${s.title}` : ''}
+            aria-hidden={i !== active}
+            loading="eager"
+            decoding="async"
+            style={{ display: i === active ? 'block' : 'none' }}
+          />
+        ))}
         <figcaption>
           <strong>{shot.title}.</strong> {shot.body}
         </figcaption>
       </figure>
       <div className="gallery-tabs" role="tablist" aria-label="Editor screenshots">
         {shots.map((s, i) => (
-          <button key={s.file} role="tab" aria-selected={i === active} className={i === active ? 'active' : ''} onClick={() => setActive(i)}>
+          <button key={s.file} type="button" role="tab" aria-selected={i === active} className={i === active ? 'active' : ''} onClick={() => setActive(i)}>
             {s.title}
           </button>
         ))}
