@@ -32,8 +32,9 @@ scripts/build-ecs.sh        # Rust ECS GDExtension</code></pre>
         <h3>CI artifacts</h3>
         <p>
           GitHub Actions builds the branded Linux editor, runs the module test suite, and exports
-          Linux, Windows and Android (arm64) artifacts — including a playable-slice APK that has
-          been installed and playtested on a real Android phone.
+          Linux, Windows and Android (arm64) artifacts — including playable-slice and GPU
+          phone-test APKs playtested on a real Android phone (60 FPS on a Redmi 15C in the
+          mobile and balanced tiers, Mobile renderer).
         </p>
         <p>
           <a class="btn primary" href={`${repo}/actions`}>Browse CI runs &amp; artifacts</a>
