@@ -5,7 +5,7 @@ import { repo } from '../data/site';
 
 <Base
   title="Download & build — TorkEngine"
-  description="Get TorkEngine 0.1.0-dev: build the editor from source, use CI artifacts, and export games to Linux, Windows and Android."
+  description="Get TorkEngine 0.1.0-dev: build the editor from source, use CI artifacts, and export games to Linux, Windows, macOS arm64 and Android."
 >
   <section class="section">
     <p class="eyebrow">Download</p>
@@ -24,15 +24,16 @@ import { repo } from '../data/site';
 cd TorkEngine
 scripts/fetch-upstream.sh   # pinned Godot 4.8 source
 scripts/apply-patches.sh    # patches + branding overlay
-scripts/build-linux.sh      # editor build
+scripts/build-linux.sh      # editor build (build-macos.sh / build-windows.sh on those platforms)
 scripts/smoke-headless.sh   # headless smoke test
 scripts/build-ecs.sh        # Rust ECS GDExtension</code></pre>
       </article>
       <article class="tier-card">
         <h3>CI artifacts</h3>
         <p>
-          GitHub Actions builds the branded Linux editor, runs the module test suite, and exports
-          Linux, Windows and Android (arm64) artifacts — including playable-slice and GPU
+          GitHub Actions builds the branded Linux, Windows x86_64 and macOS arm64 (Apple Silicon)
+          editors with export templates, runs the module test suite, and exports
+          Linux, Windows, macOS and Android (arm64) artifacts — including playable-slice and GPU
           phone-test APKs playtested on a real Android phone (60 FPS on a Redmi 15C in the
           mobile and balanced tiers, Mobile renderer).
         </p>
@@ -55,7 +56,7 @@ scripts/build-ecs.sh        # Rust ECS GDExtension</code></pre>
 
   <section class="section alt">
     <p class="eyebrow">Export</p>
-    <h2>Ship to Linux, Windows and Android</h2>
+    <h2>Ship to Linux, Windows, macOS and Android</h2>
     <p class="lede">
       Native first; web is for light demos only. The export script fetches the official Godot 4.8
       templates once, imports the project, and runs the release export. Exports include only the
@@ -63,7 +64,7 @@ scripts/build-ecs.sh        # Rust ECS GDExtension</code></pre>
     </p>
     <pre><code>scripts/build-ecs.sh
 scripts/install-ecs.sh examples/smoke
-scripts/export.sh Linux          # or "Windows Desktop" / Android</code></pre>
+scripts/export.sh Linux          # or "Windows Desktop" / macOS / Android</code></pre>
     <p class="lede" style="margin-top:1.6rem">
       Details, requirements and platform notes live in
       <a href={`${repo}/blob/main/docs/export.md`}>docs/export.md</a>. Editor guidance: roughly
