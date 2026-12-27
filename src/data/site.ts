@@ -74,7 +74,7 @@ export const limits = [
   'Pre-release: version 0.1.0-dev. There is no stable release yet, and no claim of parity with established commercial engines.',
   'GPU compute passes are real-device verified: the GPU phone-test scene holds 60 FPS on a Redmi 15C (mobile and balanced tiers, Mobile renderer). That is one test scene on one budget phone, not a guarantee for every game. FSR 3.1 SDK temporal dispatch is proven in-engine on Mesa lavapipe (CPU Vulkan); SDK dispatch on a real GPU is still queued — the phone test uses the shader upscale pass.',
   'Many genre and world modules are tested CPU logic layers with GPU, editor or net wiring still queued, noted per module in the registry.',
-  'Exports are verified as CI artifacts; the playable-slice and GPU phone-test APKs have been playtested on a real Android phone. A full human editor session and Windows/macOS branded builds are still unverified.',
+  'Exports are verified as CI artifacts; the playable-slice and GPU phone-test APKs have been playtested on a real Android phone. Branded Linux, Windows x86_64, macOS arm64 and official Android editor builds run in CI; a full human editor session, Linux/Windows arm64 editor builds and Googlebook hardware are still unverified. TorkForge is CI-built with its first on-device boot test pending.',
   'FleX and XeSS are never defaults. PhysX is optional and source-built only; NVIDIA prebuilt binaries are never shipped.',
   'The encrypted VFS cryptography is unaudited and key management is queued — not production-grade security yet.',
 ];
