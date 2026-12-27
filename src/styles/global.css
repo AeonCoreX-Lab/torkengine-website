@@ -16,7 +16,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Open Sans Variable', 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background: var(--navy-950);
   color: var(--ink);
   line-height: 1.65;
@@ -24,7 +24,8 @@ body {
 a { color: var(--orange-soft); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img { max-width: 100%; }
-h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
+h1, h2, h3, .brand, .btn, .eyebrow { font-family: 'Montserrat Variable', Montserrat, 'Open Sans Variable', sans-serif; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; font-weight: 800; }
 
 /* Nav */
 .site-nav {
@@ -125,7 +126,11 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
 pre {
   background: #04091a; border: 1px solid var(--border); border-radius: var(--radius);
   padding: 1.3rem 1.5rem; overflow-x: auto; font-size: 0.92rem; line-height: 1.7;
+  max-width: 100%; min-width: 0; -webkit-overflow-scrolling: touch;
 }
+pre code { white-space: pre; }
+.tier-card, .feature-card, .category-card, .stat { min-width: 0; }
+.section, .hero { overflow-x: clip; }
 code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
 .limits { background: rgba(255,122,26,.07); border: 1px solid rgba(255,122,26,.35); border-radius: var(--radius); padding: 1.6rem 1.8rem; }
 .limits li { color: var(--muted); margin-bottom: 0.55rem; }
@@ -157,6 +162,8 @@ code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
   .site-nav nav.open { display: flex; }
   .site-nav nav a { padding: 0.7rem 0.4rem; }
   .nav-cta { text-align: center; margin-top: 0.5rem; }
+  pre { padding: 1rem; font-size: 0.8rem; border-radius: 12px; }
+  pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .feature-grid, .category-grid, .tier-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
@@ -169,8 +176,7 @@ code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
 .btn, .gallery-tabs button { display: inline-flex; align-items: center; justify-content: center; }
 a, button, .feature-card, .category-card { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
 button, .check, input[type='checkbox'] { cursor: pointer; }
-body { font-family: 'IBM Plex Sans', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-code { font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace; }
+code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
