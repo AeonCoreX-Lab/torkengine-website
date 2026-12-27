@@ -7,7 +7,7 @@ import { base, repo, stats, features, limits } from '../data/site';
 
 <Base
   title="TorkEngine — a modular open-source game engine by AeonCoreX"
-  description="TorkEngine is AeonCoreX's modular game engine: a pinned Godot 4.8 foundation extended with 88 registry modules in Rust — ECS simulation, GPU compute passes, seven physics backends, encrypted netcode and built-in editor tooling. MIT licensed, pre-release."
+  description="TorkEngine is AeonCoreX's modular game engine: a pinned Godot 4.8 foundation extended with 89 registry modules in Rust — ECS simulation, GPU compute passes, seven physics backends, encrypted netcode and built-in editor tooling. MIT licensed, pre-release."
 >
   <section class="hero">
     <img class="hero-logo" src={`${base}/images/logo.png`} alt="TorkEngine logo" />
@@ -15,7 +15,7 @@ import { base, repo, stats, features, limits } from '../data/site';
     <p>
       TorkEngine is a modular, open-source game engine: a pinned Godot 4.8 foundation extended with
       TorkEngine’s own Rust modules — a simulation core, GPU compute passes, living-world systems
-      and editor tooling, all behind honest on/off switches.
+      and editor tooling, all behind honest on/off switches — capability without mandatory complexity.
     </p>
     <div class="hero-actions">
       <a class="btn primary" href={`${base}/download/`}>Download &amp; build</a>
@@ -52,7 +52,7 @@ import { base, repo, stats, features, limits } from '../data/site';
 
   <section class="section alt" id="modules">
     <p class="eyebrow">Module registry</p>
-    <h2>88 modules. 84 integrated.</h2>
+    <h2>89 modules. 85 integrated.</h2>
     <p class="lede">
       Every add-on is recorded in a public registry with its purpose, verified licence, integration
       status, toggle tier and default state. Search the categories below — “integrated” means the
@@ -98,7 +98,39 @@ import { base, repo, stats, features, limits } from '../data/site';
     </div>
   </section>
 
-  <section class="section">
+
+  <section class="section" id="hub">
+    <p class="eyebrow">Philosophy</p>
+    <h2>Capability without mandatory complexity</h2>
+    <p class="lede">
+      Unreal-class ambition, without Unreal-level mandatory overhead. Advanced rendering, physics,
+      AI, animation, networking and simulation are available as selectable modules — a developer
+      carries only the systems their game needs, downloads only what they enable, and ships only
+      what the game uses.
+    </p>
+    <div class="tier-grid">
+      <article class="tier-card">
+        <h3>Tork Module Hub</h3>
+        <p>
+          Every module carries a manifest: version, engine and platform compatibility, dependencies,
+          licence and distribution. A dependency resolver picks compatible versions, a project
+          <strong>tork.lock</strong> lockfile pins exact versions and SHA-256 checksums, and a
+          content-addressed offline cache verifies every download — tampering is detected on read.
+          Restricted components are never pulled in implicitly; they need explicit opt-in.
+        </p>
+      </article>
+      <article class="tier-card">
+        <h3>Prebuilt heavy backends</h3>
+        <p>
+          Heavy native backends ship prebuilt with releases — editor plus a heavy-backend pack
+          (Basis, daslang, FSR, Manifold, source-built PhysX, Quirrel, libpd/SoLoud, Steam Audio)
+          with checksums. Download, unpack, tick the module on: no local engine rebuild required.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section alt">
     <p class="eyebrow">Honest limits</p>
     <h2>What is not done yet — stated plainly</h2>
     <p class="lede">
