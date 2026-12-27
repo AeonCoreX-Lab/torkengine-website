@@ -22,7 +22,7 @@ import { base, repo, stats, features, limits } from '../data/site';
       <a class="btn ghost" href={`${base}/#features`}>Explore features</a>
       <a class="btn ghost" href={repo}>View on GitHub</a>
     </div>
-    <p class="hero-note">MIT licensed · Pre-release 0.1.0-dev · 60 FPS GPU phone test on Redmi 15C · Linux, Windows, macOS arm64, Android &amp; official Android editor builds in CI</p>
+    <p class="hero-note">MIT licensed · Pre-release 0.1.0-dev · 60 FPS GPU phone test on Redmi 15C · Linux, Windows, macOS arm64, Android &amp; official Android editor builds in CI · Tork Store &amp; TorkForge in the ecosystem</p>
   </section>
 
   <div class="stats">
@@ -125,6 +125,47 @@ import { base, repo, stats, features, limits } from '../data/site';
           Heavy native backends ship prebuilt with releases — editor plus a heavy-backend pack
           (Basis, daslang, FSR, Manifold, source-built PhysX, Quirrel, libpd/SoLoud, Steam Audio)
           with checksums. Download, unpack, tick the module on: no local engine rebuild required.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section alt" id="ecosystem">
+    <p class="eyebrow">Ecosystem</p>
+    <h2>Store, build app and platforms</h2>
+    <p class="lede">
+      TorkEngine ships with its own decentralised store and an Android build-environment app,
+      alongside — never instead of — the Godot plugin ecosystem.
+    </p>
+    <div class="tier-grid">
+      <article class="tier-card">
+        <h3>Tork Store</h3>
+        <p>
+          A decentralised plugin/asset store with <strong>no store server</strong>: one TOML entry
+          per package in a public index, publish by pull request with automated validation and
+          maintainer manual approval, mandatory Ed25519 signatures and verified publisher
+          identity, and Orama search. The editor browses it next to the Godot Asset Library, and
+          anyone can host a mirror.
+        </p>
+        <p><a class="btn ghost" href="https://aeoncorex-lab.github.io/tork-store/">Browse the store</a></p>
+      </article>
+      <article class="tier-card">
+        <h3>TorkForge</h3>
+        <p>
+          A separate Android build-environment app (GPL-3.0) for building and exporting
+          TorkEngine games from an Android device — rootless User Mode Linux, QEMU VM and chroot
+          engines over a Debian guest. CI-built; its first on-device boot test is still pending,
+          and heavy builds remain best done in CI.
+        </p>
+        <p><a class="btn ghost" href="https://github.com/AeonCoreX-Lab/TorkForge">TorkForge on GitHub</a></p>
+      </article>
+      <article class="tier-card">
+        <h3>Platform support</h3>
+        <p>
+          Editor builds run in CI for Linux x64, Windows x86_64, macOS arm64 (Apple Silicon) and
+          Android — including the official branded Android editor app (arm64 + x86_64). Linux
+          arm64 and Windows arm64 editor workflows exist and are being brought to green. Games
+          export to Linux, Windows, macOS arm64, Android arm64 and Googlebook OS.
         </p>
       </article>
     </div>
