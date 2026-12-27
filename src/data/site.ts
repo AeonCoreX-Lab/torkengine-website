@@ -2,8 +2,8 @@ export const repo = 'https://github.com/AeonCoreX-Lab/TorkEngine';
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export const stats = [
-  { value: '88', label: 'Modules in the registry' },
-  { value: '84', label: 'Integrated with tests' },
+  { value: '89', label: 'Modules in the registry' },
+  { value: '85', label: 'Integrated with tests' },
   { value: '11', label: 'GPU compute passes' },
   { value: '7', label: 'Physics backends' },
 ];
@@ -57,7 +57,7 @@ export const features = [
 ];
 
 export const categories = [
-  { name: 'Core runtime & data', modules: 13, integrated: 13, examples: 'FFI batch bridge, task scheduler, zstd/LZ4, FlatBuffers, Assimp import, mimalloc (opt-in), encrypted VFS, profiler' },
+  { name: 'Core runtime & data', modules: 14, integrated: 14, examples: 'Module Hub (manifest/resolver/lockfile/cache), FFI batch bridge, task scheduler, zstd/LZ4, FlatBuffers, Assimp import, mimalloc (opt-in), encrypted VFS, profiler' },
   { name: 'Rendering & GPU', modules: 16, integrated: 15, examples: 'GPU frame graph, Hi-Z occlusion, SSGI, radiance cascades, FSR 3.1, Basis/KTX2, PSO cache, NPR shading, GPU particles' },
   { name: 'World, terrain & procedural', modules: 10, integrated: 9, examples: 'PCG graph, FFT ocean, Terrain3D addon, procedural city/traffic, mega-city streaming, foliage and fire' },
   { name: 'Physics, fluids & destruction', modules: 11, integrated: 11, examples: 'XPBD/PBF solvers, SPH fluid, fracture, vehicle & tire, structural integrity, active ragdoll, cloth/hair' },
