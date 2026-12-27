@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import ModuleExplorer from '../components/ModuleExplorer.tsx';
+import Gallery from '../components/Gallery.tsx';
+import { base, repo, stats, features, limits } from '../data/site';
+---
+
+<Base
+  title="TorkEngine — a modular open-source game engine by AeonCoreX"
+  description="TorkEngine is AeonCoreX's modular game engine: a pinned Godot 4.8 foundation extended with 88 registry modules in Rust — ECS simulation, GPU compute passes, seven physics backends, encrypted netcode and built-in editor tooling. MIT licensed, pre-release."
+>
+  <section class="hero">
+    <img class="hero-logo" src={`${base}/images/logo.png`} alt="TorkEngine logo" />
+    <h1>Build big worlds.<br /><span class="accent">Ship only what you enable.</span></h1>
+    <p>
+      TorkEngine is a modular, open-source game engine: a pinned Godot 4.8 foundation extended with
+      TorkEngine’s own Rust modules — a simulation core, GPU compute passes, living-world systems
+      and editor tooling, all behind honest on/off switches.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href={`${base}/download/`}>Download &amp; build</a>
+      <a class="btn ghost" href={`${base}/#features`}>Explore features</a>
+      <a class="btn ghost" href={repo}>View on GitHub</a>
+    </div>
+    <p class="hero-note">MIT licensed · Pre-release 0.1.0-dev · Linux, Windows &amp; Android export verified in CI</p>
+  </section>
+
+  <div class="stats">
+    {stats.map((s) => (
+      <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>
+    ))}
+  </div>
+
+  <section class="section" id="features">
+    <p class="eyebrow">Why TorkEngine</p>
+    <h2>Proven foundations, own systems on top</h2>
+    <p class="lede">
+      Rather than reinventing a renderer and editor, TorkEngine keeps a small, reviewable patch
+      layer over pinned upstream Godot and invests in the systems games actually feel: simulation,
+      physics choice, GPU passes, netcode and tools.
+    </p>
+    <div class="feature-grid">
+      {features.map((f) => (
+        <article class="feature-card">
+          <span class="tag">{f.tag}</span>
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section alt" id="modules">
+    <p class="eyebrow">Module registry</p>
+    <h2>88 modules. 84 integrated.</h2>
+    <p class="lede">
+      Every add-on is recorded in a public registry with its purpose, verified licence, integration
+      status, toggle tier and default state. Search the categories below — “integrated” means the
+      implementation and its tests live in the repository.
+    </p>
+    <ModuleExplorer client:visible />
+  </section>
+
+  <section class="section" id="editor">
+    <p class="eyebrow">Editor</p>
+    <h2>Tools where you already work</h2>
+    <p class="lede">
+      The Tork editor plugin adds a module panel, ECS inspector, PCG graph and sequencer docks to
+      the familiar editor layout, with TorkEngine branding throughout.
+    </p>
+    <Gallery client:visible />
+  </section>
+
+  <section class="section alt">
+    <p class="eyebrow">Module on/off</p>
+    <h2>Two tiers, no surprises</h2>
+    <p class="lede">
+      A light game should not carry a heavy engine. TorkEngine splits its switches so size,
+      licence surface and convenience each land where they belong.
+    </p>
+    <div class="tier-grid">
+      <article class="tier-card">
+        <h3>Compile-time tier — heavy backends</h3>
+        <p>
+          Native and GPU backends (Steam Audio, Basis, FSR, optional scripting hosts, …) are build
+          feature flags. Off means <strong>not built</strong>: no binary weight, no licence
+          surface, no runtime cost. Changing one needs a rebuild — CI does it for you.
+        </p>
+      </article>
+      <article class="tier-card">
+        <h3>Runtime tier — everyday modules</h3>
+        <p>
+          Ordinary Rust and logic modules toggle with an editor tick, <strong>no rebuild</strong>,
+          saved per project. Exports ship only enabled modules, and the export manifest lists
+          exactly what enters your game.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">Honest limits</p>
+    <h2>What is not done yet — stated plainly</h2>
+    <p class="lede">
+      TorkEngine labels CPU references as CPU references and never claims a GPU run without a real
+      device. The current limits, in the open:
+    </p>
+    <div class="limits">
+      <ul>
+        {limits.map((l) => <li>{l}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <p class="eyebrow">Get started</p>
+    <h2>Clone it. Build it. Break it.</h2>
+    <p class="lede">
+      The engine is open source under the MIT licence. Build from source today, or grab CI
+      artifacts while the first stable release is prepared.
+    </p>
+    <div class="hero-actions" style="justify-content:flex-start">
+      <a class="btn primary" href={`${base}/download/`}>Download &amp; build</a>
+      <a class="btn ghost" href={`${repo}/tree/main/docs`}>Read the docs</a>
+      <a class="btn ghost" href={`${repo}/blob/main/CONTRIBUTING.md`}>Contribute</a>
+    </div>
+  </section>
+</Base>
