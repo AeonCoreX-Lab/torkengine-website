@@ -37,7 +37,7 @@ export const features = [
   },
   {
     title: 'Netcode with encryption',
-    body: 'Reliable/unreliable UDP with fragmentation and congestion control, Noise IK encrypted transport, an end-to-end-encrypted relay, rollback netcode, 128-tick competitive support and replay/observer tools.',
+    body: 'Reliable/unreliable UDP with fragmentation and congestion control, Noise IK encrypted transport, an end-to-end-encrypted relay, rollback netcode, 128-tick competitive support and replay/observer tools. An opt-in post-quantum hybrid handshake (X25519 + ML-KEM-768, HKDF-SHA-384) is available behind a feature flag; gameplay packets stay on fast ChaCha20-Poly1305.',
     tag: 'Networking',
   },
   {
@@ -47,8 +47,18 @@ export const features = [
   },
   {
     title: 'Editor tooling built in',
-    body: 'Module panel with two-tier ticks, ECS inspector, PCG graph dock, sequencer timeline, in-editor modeling with SDF booleans, scene diff and asset locks, profiler and debug overlay.',
+    body: 'Module panel with two-tier ticks, ECS inspector, PCG graph dock, sequencer timeline, in-editor modeling with SDF booleans, scene diff and asset locks, profiler and debug overlay. The Tork theme (dark navy, orange accent) is the editor default on desktop and Android, and the plugin docks are embedded in the editor binary — a project installs and enables them automatically on first open, no manual addon copy.',
     tag: 'Editor',
+  },
+  {
+    title: 'Vertical slices, wired end to end',
+    body: 'Three deterministic vertical-slice harnesses wire the genre modules together: drive-and-destroy (vehicle, deformable tracks, fracture), a living crowd (ORCA agents, dynamic navmesh replanning, 10,000-agent stress measured), and tactical netcode (128-tick clock, lag-compensation rewind, anti-wallhack culling). They are headless logic-wiring proofs, labelled as such — not playable scenes.',
+    tag: 'Proof',
+  },
+  {
+    title: 'Post-quantum hybrid, opt-in',
+    body: 'Hybrid cryptography for the harvest-now-decrypt-later threat: X25519 + ML-KEM-768 (FIPS 203) netcode handshake, ML-KEM key wrapping for the encrypted VFS with a crypto-suite registry, and an additive ML-DSA-65 (FIPS 204) signature leg in the Tork Store beside mandatory Ed25519. Classical paths stay the default; the PQC crates are pre-1.0 and unaudited, so hybrid and opt-in is the honest setting.',
+    tag: 'Security',
   },
   {
     title: 'Licence discipline',
@@ -73,8 +83,8 @@ export const categories = [
 export const limits = [
   'Pre-release: version 0.1.0-dev. There is no stable release yet, and no claim of parity with established commercial engines.',
   'GPU compute passes are real-device verified: the GPU phone-test scene holds 60 FPS on a Redmi 15C (mobile and balanced tiers, Mobile renderer). That is one test scene on one budget phone, not a guarantee for every game. FSR 3.1 SDK temporal dispatch is proven in-engine on Mesa lavapipe (CPU Vulkan); SDK dispatch on a real GPU is still queued — the phone test uses the shader upscale pass.',
-  'Many genre and world modules are tested CPU logic layers with GPU, editor or net wiring still queued, noted per module in the registry.',
+  'Many genre and world modules are tested CPU logic layers with GPU, editor or net wiring still queued, noted per module in the registry. Three vertical-slice harnesses now wire vehicle/fracture/deform, crowd/navmesh and 128-tick netcode together deterministically, but they are headless logic proofs, not playable Godot scenes.',
   'Exports are verified as CI artifacts; the playable-slice and GPU phone-test APKs have been playtested on a real Android phone. Branded Linux, Windows x86_64, macOS arm64 and official Android editor builds run in CI; a full human editor session, Linux/Windows arm64 editor builds and Googlebook hardware are still unverified. TorkForge is CI-built with its first on-device boot test pending.',
   'FleX and XeSS are never defaults. PhysX is optional and source-built only; NVIDIA prebuilt binaries are never shipped.',
-  'The encrypted VFS cryptography is unaudited and key management is queued — not production-grade security yet.',
+  'The encrypted VFS cryptography is unaudited — not production-grade security yet. Key generation, XOR-split obfuscated shares and build-time embedding exist, but splitting is obfuscation, not secrecy. Crash dumps use TorkEngine’s own TORKDMP1 container (not Microsoft MDMP) and capture panics, not native crashes. Post-quantum support is hybrid and opt-in: the ML-KEM/ML-DSA crates are pre-1.0 and unaudited, and official store entries have not yet been re-signed with the ML-DSA leg.',
 ];
