@@ -1,0 +1,71 @@
+---
+import Nav from '../components/Nav.tsx';
+import '../styles/global.css';
+import { base, repo } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${base}/images/logo.png`} />
+    <link rel="icon" type="image/png" href={`${base}/images/logo.png`} />
+  </head>
+  <body>
+    <Nav client:load />
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src={`${base}/images/logo.png`} alt="" width="34" height="34" />
+            <strong>TorkEngine</strong>
+          </div>
+          <p>
+            A modular, open-source game engine by AeonCoreX: a pinned Godot 4.8 foundation extended
+            with TorkEngine’s own Rust modules.
+          </p>
+        </div>
+        <nav aria-label="Engine">
+          <h3>Engine</h3>
+          <a href={`${base}/#features`}>Features</a>
+          <a href={`${base}/#modules`}>Module registry</a>
+          <a href={`${base}/download/`}>Download &amp; build</a>
+          <a href={`${repo}/blob/main/CHANGELOG.md`}>Changelog</a>
+        </nav>
+        <nav aria-label="Project">
+          <h3>Project</h3>
+          <a href={repo}>GitHub</a>
+          <a href={`${repo}/tree/main/docs`}>Documentation</a>
+          <a href={`${repo}/blob/main/CONTRIBUTING.md`}>Contributing</a>
+          <a href={`${repo}/blob/main/SECURITY.md`}>Security</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h3>Legal</h3>
+          <a href={`${repo}/blob/main/LICENSE.md`}>Licence (MIT)</a>
+          <a href={`${repo}/blob/main/NOTICE.md`}>Notices</a>
+          <a href={`${repo}/blob/main/docs/licence-audit.md`}>Licence audit</a>
+        </nav>
+      </div>
+      <p class="footer-note">
+        TorkEngine is built by <strong>AeonCoreX</strong> — core developer
+        <a href="https://github.com/cybernahid-dev">cybernahid-dev</a> (Nahid Hasan, Bangladesh).
+        Godot Engine is MIT licensed by its contributors; TorkEngine is not affiliated with or
+        endorsed by the Godot project.
+      </p>
+    </footer>
+  </body>
+</html>
