@@ -42,6 +42,12 @@ scripts/build-ecs.sh        # Rust ECS GDExtension</code></pre>
           Note: CI Android builds use a debug keystore. A real release needs your own keystore
           configured in editor settings.
         </p>
+        <p>
+          Releases also carry prebuilt heavy backends — editor plus a checksum-verified backend
+          pack — so enabling a heavy module does not require rebuilding the engine. The
+          <a href={`${repo}/blob/main/docs/module-hub.md`}>Module Hub</a> resolves dependencies
+          and pins them in your project's lockfile.
+        </p>
       </article>
     </div>
   </section>
