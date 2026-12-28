@@ -7,7 +7,7 @@ import { base, repo, stats, features, limits } from '../data/site';
 
 <Base
   title="TorkEngine — a modular open-source game engine by AeonCoreX"
-  description="TorkEngine is AeonCoreX's modular game engine: a pinned Godot 4.8 foundation extended with 89 registry modules in Rust — ECS simulation, GPU compute passes, seven physics backends, encrypted netcode and built-in editor tooling. MIT licensed, pre-release."
+  description="TorkEngine is AeonCoreX's modular game engine: a pinned Godot 4.8 foundation extended with 89 registry modules in Rust — ECS simulation, GPU compute passes, seven physics backends, encrypted netcode and built-in editor tooling. MIT licensed, v0.1.0 pre-release."
 >
   <section class="hero">
     <img class="hero-logo" src={`${base}/images/logo.png`} alt="TorkEngine logo" />
@@ -22,7 +22,7 @@ import { base, repo, stats, features, limits } from '../data/site';
       <a class="btn ghost" href={`${base}/#features`}>Explore features</a>
       <a class="btn ghost" href={repo}>View on GitHub</a>
     </div>
-    <p class="hero-note">MIT licensed · Pre-release 0.1.0-dev · 60 FPS GPU phone test on Redmi 15C (31 FPS all-on with FSR shader pass) · Linux, Windows, macOS arm64, Android &amp; official Android editor builds in CI with the Tork theme default · post-quantum hybrid opt-in · Tork Store (sparse index) &amp; TorkForge in the ecosystem</p>
+    <p class="hero-note">MIT licensed · <a href="https://github.com/AeonCoreX-Lab/TorkEngine/releases/tag/v0.1.0">v0.1.0 pre-release</a> · 60 FPS GPU phone test on Redmi 15C (31 FPS all-on with FSR shader pass) · Linux, Windows, macOS arm64, Android &amp; official Android editor builds in CI with the Tork theme default · post-quantum hybrid opt-in · Tork Store (sparse index) &amp; TorkForge in the ecosystem</p>
   </section>
 
   <div class="stats">
@@ -171,7 +171,7 @@ import { base, repo, stats, features, limits } from '../data/site';
         <p>
           Editor builds run in CI for Linux x64, Windows x86_64, macOS arm64 (Apple Silicon) and
           Android — including the official branded Android editor app (arm64 + x86_64). Linux
-          arm64 and Windows arm64 editor workflows exist and are being brought to green. Games
+          arm64 and Windows arm64 editor builds are CI-proven too. Games
           export to Linux, Windows, macOS arm64, Android arm64 and Googlebook OS.
         </p>
       </article>
@@ -196,11 +196,13 @@ import { base, repo, stats, features, limits } from '../data/site';
     <p class="eyebrow">Get started</p>
     <h2>Clone it. Build it. Break it.</h2>
     <p class="lede">
-      The engine is open source under the MIT licence. Build from source today, or grab CI
-      artifacts while the first stable release is prepared.
+      The engine is open source under the MIT licence. Download the v0.1.0 pre-release —
+      prebuilt editor, checksum-verified heavy-backend pack and source archive — or build
+      from source.
     </p>
     <div class="hero-actions" style="justify-content:flex-start">
-      <a class="btn primary" href={`${base}/download/`}>Download &amp; build</a>
+      <a class="btn primary" href="https://github.com/AeonCoreX-Lab/TorkEngine/releases/tag/v0.1.0">Download v0.1.0 pre-release</a>
+      <a class="btn ghost" href={`${base}/download/`}>Download &amp; build</a>
       <a class="btn ghost" href={`${repo}/tree/main/docs`}>Read the docs</a>
       <a class="btn ghost" href={`${repo}/blob/main/CONTRIBUTING.md`}>Contribute</a>
     </div>
