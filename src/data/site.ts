@@ -6,7 +6,7 @@ export const stats = [
   { value: '85', label: 'Integrated with tests' },
   { value: '11', label: 'GPU compute passes' },
   { value: '7', label: 'Physics backends' },
-  { value: '60 FPS', label: 'GPU phone test on Redmi 15C (mobile & balanced tiers)' },
+  { value: '60 FPS', label: 'GPU phone test on Redmi 15C (mobile & balanced; 31 FPS all-on with FSR shader pass)' },
 ];
 
 export const features = [
@@ -22,7 +22,7 @@ export const features = [
   },
   {
     title: 'One renderer, custom passes',
-    body: 'All rendering goes through Godot’s RenderingDevice — Mobile renderer on Android, Forward+ on desktop. TorkEngine adds a frame graph and 11 compute passes on top: Hi-Z occlusion, FFT ocean, screen-space GI, particles, foliage, FSR upscaling. The GPU phone-test scene holds 60 FPS on a Redmi 15C in the mobile and balanced scalability tiers.',
+    body: 'All rendering goes through Godot’s RenderingDevice — Mobile renderer on Android, Forward+ on desktop. TorkEngine adds a frame graph and 11 compute passes on top: Hi-Z occlusion, FFT ocean, screen-space GI, particles, foliage, FSR upscaling. The GPU phone-test scene holds 60 FPS on a Redmi 15C in the mobile and balanced scalability tiers (FSR shader pass off there) and 31 FPS on the all-on stress tier with the FSR shader pass on.',
     tag: 'Rendering',
   },
   {
@@ -82,7 +82,7 @@ export const categories = [
 
 export const limits = [
   'Pre-release: version 0.1.0-dev. There is no stable release yet, and no claim of parity with established commercial engines.',
-  'GPU compute passes are real-device verified: the GPU phone-test scene holds 60 FPS on a Redmi 15C (mobile and balanced tiers, Mobile renderer). That is one test scene on one budget phone, not a guarantee for every game. FSR 3.1 SDK temporal dispatch is proven in-engine on Mesa lavapipe (CPU Vulkan); SDK dispatch on a real GPU is still queued — the phone test uses the shader upscale pass.',
+  'GPU compute passes are real-device verified: the GPU phone-test scene holds 60 FPS on a Redmi 15C in the mobile and balanced tiers (Mobile renderer; FSR shader pass off there, post-effect sharpening instead) and 31 FPS on the all-on stress tier with the FSR shader pass on. That is one test scene on one budget phone, not a guarantee for every game. FSR 3.1 SDK temporal dispatch is proven in-engine on Mesa lavapipe (CPU Vulkan); SDK dispatch on a real GPU is still queued — the phone result exercises the shader upscale pass only on the all-on tier.',
   'Many genre and world modules are tested CPU logic layers with GPU, editor or net wiring still queued, noted per module in the registry. Three vertical-slice harnesses now wire vehicle/fracture/deform, crowd/navmesh and 128-tick netcode together deterministically, but they are headless logic proofs, not playable Godot scenes.',
   'Exports are verified as CI artifacts; the playable-slice and GPU phone-test APKs have been playtested on a real Android phone. Branded Linux, Windows x86_64, macOS arm64 and official Android editor builds run in CI; a full human editor session, Linux/Windows arm64 editor builds and Googlebook hardware are still unverified. TorkForge is CI-built with its first on-device boot test pending.',
   'FleX and XeSS are never defaults. PhysX is optional and source-built only; NVIDIA prebuilt binaries are never shipped.',
