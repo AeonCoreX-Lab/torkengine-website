@@ -17,7 +17,7 @@ export default function Nav() {
       <a className="brand" href={`${base}/`}>
         <img src={`${base}/images/logo.png`} alt="" width="38" height="38" />
         <span>TorkEngine</span>
-        <span className="version">0.1.0-dev</span>
+        <span className="version">v0.1.0</span>
       </a>
       <button className="nav-toggle" aria-expanded={open} aria-label="Toggle navigation" onClick={() => setOpen(!open)}>
         ☰
