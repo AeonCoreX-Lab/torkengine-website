@@ -5,20 +5,34 @@ import { repo } from '../data/site';
 
 <Base
   title="Download & build — TorkEngine"
-  description="Get TorkEngine 0.1.0-dev: build the editor from source, use CI artifacts, and export games to Linux, Windows, macOS arm64 and Android."
+  description="Get TorkEngine v0.1.0 pre-release: download the prebuilt editor and heavy-backend pack, or build from source and export games to Linux, Windows, macOS arm64 and Android."
 >
   <section class="section">
     <p class="eyebrow">Download</p>
-    <h2>Get TorkEngine <span style="color:var(--orange)">0.1.0-dev</span></h2>
+    <h2>Get TorkEngine <span style="color:var(--orange)">v0.1.0</span> pre-release</h2>
     <p class="lede">
-      TorkEngine is pre-release: there is no stable binary release yet. The supported path today is
-      building from source; CI artifacts are available for evaluation. Version numbers and release
-      timing are announced through the repository changelog.
+      TorkEngine v0.1.0 is the first public pre-release — not a stable 1.0 release. Download the
+      prebuilt editor, checksum-verified heavy-backend pack (Linux x64) and source archive from
+      GitHub Releases, or build from source. Main development continues as 0.1.1-dev.
     </p>
 
     <div class="tier-grid">
       <article class="tier-card">
-        <h3>Build from source (recommended)</h3>
+        <h3>v0.1.0 pre-release download</h3>
+        <p>
+          Release assets: <code>torkengine-linux-editor.tar.gz</code> (prebuilt editor),
+          <code>tork-heavy-backends-linux-x64.tar.gz</code> (Basis, daslang, FSR, Manifold,
+          source-built PhysX, Quirrel, libpd/SoLoud, Steam Audio), <code>SHA256SUMS.txt</code>,
+          and the source archive with its checksum. Verify downloads against
+          <code>SHA256SUMS.txt</code> before unpacking. The heavy-backend pack is Linux x64
+          only for now; the macOS build is unsigned / not notarized.
+        </p>
+        <p>
+          <a class="btn primary" href="https://github.com/AeonCoreX-Lab/TorkEngine/releases/tag/v0.1.0">Download v0.1.0 on GitHub</a>
+        </p>
+      </article>
+      <article class="tier-card">
+        <h3>Build from source</h3>
         <p>Prerequisites: Git, Python 3, SCons, a C/C++ toolchain with Godot’s platform libraries, and a Rust toolchain.</p>
         <pre><code>git clone {repo}.git
 cd TorkEngine
